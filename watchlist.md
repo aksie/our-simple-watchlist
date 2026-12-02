@@ -455,3 +455,5 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] L'albero degli zoccoli #dicteert. #movie #curieus #tweeduidig #beeld #van #religie #die #zowel #kracht #geeft #en #tot #verdere #ontwikkeling #stimuleert #als #gelatenheid #tegenover #de #omstandigheden +2026-11-25
 - [ ] Listers - birdwatchers youtubers #movie +2026-12-01
 - [ ] Melissa Auf der Maur, Even the Good Girls Will Cry #book #best #books #from #telegraph +2026-12-02
+- [ ] Shahrnush Parsipur, Women Without Men, translated by Faridoun Farrokh #book #best #books #from #telegraph +2026-12-02
+- [ ] Christian Kracht, Air, translated by Daniel Bowles #book #best #books #from #telegraph +2026-12-02
