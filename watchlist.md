@@ -457,3 +457,4 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Melissa Auf der Maur, Even the Good Girls Will Cry #book #best #books #from #telegraph +2026-12-02
 - [ ] Shahrnush Parsipur, Women Without Men, translated by Faridoun Farrokh #book #best #books #from #telegraph +2026-12-02
 - [ ] Christian Kracht, Air, translated by Daniel Bowles #book #best #books #from #telegraph +2026-12-02
+- [ ] Gilded age seizoen 4 hbo #series +2026-12-02
