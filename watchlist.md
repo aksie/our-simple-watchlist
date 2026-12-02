@@ -458,3 +458,7 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Shahrnush Parsipur, Women Without Men, translated by Faridoun Farrokh #book #best #books #from #telegraph +2026-12-02
 - [ ] Christian Kracht, Air, translated by Daniel Bowles #book #best #books #from #telegraph +2026-12-02
 - [ ] Gilded age seizoen 4 hbo #series +2026-12-02
+- [ ] Midnight diner. Netflix #series +2026-12-02
+- [ ] Pro Deo NPO #series +2026-12-02
+- [ ] Pride and prejudice serie netflix #series +2026-12-02
+- [ ] Stick comedy serie Appletv #series +2026-12-02
