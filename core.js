@@ -1,7 +1,7 @@
 /* Watchlist core: reads and writes the one-line-per-title text file. No page code here, so it can be tested on its own. */
 (function (root) {
   'use strict';
-  var TYPES = ['movie', 'series', 'podcast'];
+  var TYPES = ['movie', 'series', 'podcast', 'book'];
   var BALLOON = '🎈';
 
   function tidy(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
@@ -52,6 +52,7 @@
   function guessType(text) {
     var t = String(text || '').toLowerCase();
     if (/podcast/.test(t)) return 'podcast';
+    if (/\b(book|boek|novel)\b/.test(t)) return 'book';
     if (/film|movie|bios/.test(t)) return 'movie';
     if (/serie|seizoen|season|npo|hbo|apple|disney/.test(t)) return 'series';
     return 'movie';

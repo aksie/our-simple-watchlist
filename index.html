@@ -138,7 +138,7 @@ dl { margin: 0; }
       <button class="pill" data-v="unseen">Not seen</button><button class="pill" data-v="seen">Seen</button><button class="pill" data-v="loved">We loved</button><button class="pill" data-v="all">Everything</button>
     </div></div>
     <div class="group"><div class="label">Type</div><div class="pills" data-key="type">
-      <button class="pill" data-v="all">All</button><button class="pill" data-v="movie">Movies</button><button class="pill" data-v="series">Series</button><button class="pill" data-v="podcast">Podcasts</button>
+      <button class="pill" data-v="all">All</button><button class="pill" data-v="movie">Movies</button><button class="pill" data-v="series">Series</button><button class="pill" data-v="podcast">Podcasts</button><button class="pill" data-v="book">Books</button>
     </div></div>
     <div class="group"><div class="label">Sort</div><div class="pills" data-key="sort">
       <button class="pill" data-v="added">Last added</button><button class="pill" data-v="az">A to Z</button>
@@ -193,7 +193,7 @@ dl { margin: 0; }
       <div class="field"><label for="editLinks">Other links, separated by spaces</label><input id="editLinks" type="text" placeholder="Spotify, Podimo or any other address" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
       <div class="field"><label for="editImdb">IMDb link, optional</label><input id="editImdb" type="text" placeholder="Paste the film's IMDb address" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
       <div class="group"><div class="label">Type</div><div class="pills" id="editTypes">
-        <button class="pill" data-v="movie">Movie</button><button class="pill" data-v="series">Series</button><button class="pill" data-v="podcast">Podcast</button>
+        <button class="pill" data-v="movie">Movie</button><button class="pill" data-v="series">Series</button><button class="pill" data-v="podcast">Podcast</button><button class="pill" data-v="book">Book</button>
       </div></div>
       <button class="primary" id="saveEdit" style="flex:none">Save changes</button>
     </div>
@@ -208,9 +208,9 @@ dl { margin: 0; }
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <div class="field"><label for="addInput">Title</label><input id="addInput" type="text" placeholder="Film, series or podcast" enterkeyhint="done"></div>
+    <div class="field"><label for="addInput">Title</label><input id="addInput" type="text" placeholder="Film, series, podcast or book" enterkeyhint="done"></div>
     <div class="group"><div class="label">Type, guessed for you</div><div class="pills" id="addTypes">
-      <button class="pill" type="button" data-v="movie">Movie</button><button class="pill" type="button" data-v="series">Series</button><button class="pill" type="button" data-v="podcast">Podcast</button>
+      <button class="pill" type="button" data-v="movie">Movie</button><button class="pill" type="button" data-v="series">Series</button><button class="pill" type="button" data-v="podcast">Podcast</button><button class="pill" type="button" data-v="book">Book</button>
     </div></div>
     <div class="field"><label for="addNote">Note, optional</label><input id="addNote" type="text" placeholder="Platform, who tipped it, anything"></div>
     <div class="field"><label for="addTags">Labels, optional</label><input id="addTags" type="text" placeholder="cosy thriller"></div>
@@ -231,7 +231,7 @@ dl { margin: 0; }
     </div>
     <div class="cands" id="inboxList"></div>
     <div class="group"><div class="label">Type for these</div><div class="pills" id="inboxTypes">
-      <button class="pill" data-v="movie">Movie</button><button class="pill" data-v="series">Series</button><button class="pill" data-v="podcast">Podcast</button>
+      <button class="pill" data-v="movie">Movie</button><button class="pill" data-v="series">Series</button><button class="pill" data-v="podcast">Podcast</button><button class="pill" data-v="book">Book</button>
     </div></div>
     <div class="field"><label for="inboxTags">Labels for these, optional</label><input id="inboxTags" type="text" placeholder="cosy thriller"></div>
     <div class="actions">
@@ -263,14 +263,15 @@ dl { margin: 0; }
   </form>
 </div>
 
-<script src="core.js?v=3"></script>
+<script src="core.js?v=4"></script>
 <script>
 (function () {
   'use strict';
   var C = window.WatchCore;
   var $ = function (id) { return document.getElementById(id); };
-  var TYPE_LABEL = { movie: 'Movies', series: 'Series', podcast: 'Podcasts' };
-  var TYPE_ONE = { movie: 'Movie', series: 'Series', podcast: 'Podcast' };
+  var TYPE_LABEL = { movie: 'Movies', series: 'Series', podcast: 'Podcasts', book: 'Books' };
+  var TYPE_ONE = { movie: 'Movie', series: 'Series', podcast: 'Podcast', book: 'Book' };
+  var DONE = { movie: 'seen', series: 'seen', podcast: 'heard', book: 'read' };
   var SHOW_LABEL = { unseen: 'Not seen', seen: 'Seen', loved: 'We loved', all: 'Everything' };
   var CHECK = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   var INFO = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 11v7"/><path d="M12 6v0.2"/></svg>';
@@ -386,7 +387,7 @@ dl { margin: 0; }
     li.className = 'row' + (it.seen ? ' seen' : '');
     var tick = document.createElement('button');
     tick.className = 'tick'; tick.setAttribute('role', 'checkbox'); tick.setAttribute('aria-checked', it.seen ? 'true' : 'false');
-    tick.setAttribute('aria-label', (it.type === 'podcast' ? 'Heard ' : 'Seen ') + it.title);
+    tick.setAttribute('aria-label', (DONE[it.type].charAt(0).toUpperCase() + DONE[it.type].slice(1)) + ' ' + it.title);
     tick.innerHTML = '<span>' + CHECK + '</span>';
     tick.addEventListener('click', function () { toggleSeen(it); });
     var main = document.createElement('button');
@@ -413,7 +414,7 @@ dl { margin: 0; }
       p.textContent = state.items.length ? 'Nothing here with these filters. Open the filter button to change them.' : 'The list is empty. Tap the yellow plus to add a first title.';
       root.appendChild(p);
     } else if (v.group) {
-      ['movie', 'series', 'podcast'].forEach(function (t) {
+      ['movie', 'series', 'podcast', 'book'].forEach(function (t) {
         var part = list.filter(function (it) { return it.type === t; });
         if (!part.length) return;
         var h = document.createElement('h2'); h.className = 'type'; h.textContent = TYPE_LABEL[t] + ' · ' + part.length; root.appendChild(h);
@@ -457,13 +458,13 @@ dl { margin: 0; }
   function fillSheet() {
     var it = state.open; if (!it) return;
     $('sheetTitle').textContent = it.title;
-    $('sheetMeta').textContent = TYPE_ONE[it.type] + (it.seen ? ' · seen' : ' · not seen yet') + (it.loved ? ' · we loved it' : '');
+    $('sheetMeta').textContent = TYPE_ONE[it.type] + (it.seen ? ' · ' + DONE[it.type] : ' · not ' + DONE[it.type] + ' yet') + (it.loved ? ' · we loved it' : '');
     var tags = $('sheetTags'); tags.textContent = '';
     it.tags.forEach(function (t) { var s = document.createElement('span'); s.className = 'tag'; s.textContent = t; tags.appendChild(s); });
     var dl = $('sheetFacts'); dl.textContent = '';
     if (it.note) fact(dl, 'Note', it.note);
     fact(dl, 'Added', it.added ? C.prettyDate(it.added) : 'From the original note');
-    if (it.type !== 'podcast') {
+    if (it.type === 'movie' || it.type === 'series') {
       if (it.imdb) fact(dl, 'IMDb', 'Open on IMDb', '', 'https://www.imdb.com/title/' + it.imdb + '/');
       else fact(dl, 'IMDb', 'Search on IMDb', '', 'https://www.imdb.com/find/?q=' + encodeURIComponent(it.title));
     }
@@ -476,7 +477,7 @@ dl { margin: 0; }
       fact(dl, 'Podimo', pd ? 'Open in Podimo' : 'Look it up on Podimo', '', pd || 'https://www.google.com/search?q=' + encodeURIComponent('podimo ' + it.title));
     }
     links.forEach(function (u) { var host = ''; try { host = new URL(u).hostname.replace(/^www\./, ''); } catch (e) { host = 'Open link'; } fact(dl, 'Link', host, '', u); });
-    $('seenBtn').textContent = it.seen ? 'Mark as not seen' : 'Mark as seen';
+    $('seenBtn').textContent = it.seen ? 'Mark as not ' + DONE[it.type] : 'Mark as ' + DONE[it.type];
     $('loveBtn').setAttribute('aria-pressed', String(!!it.loved));
     $('removeBtn').textContent = removeArmed ? 'Tap again to remove' : 'Remove';
   }

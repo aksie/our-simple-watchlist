@@ -1,6 +1,6 @@
 # Our simple watchlist
 
-A shared list of films, series and podcasts to watch, with a small page to tick things off.
+A shared list of films, series, podcasts and books to watch, hear or read, with a small page to tick things off.
 
 - `watchlist.md` is the list: one line per title, newest at the bottom. It can be edited by hand.
 - `index.html` and `core.js` are the page, served with GitHub Pages.
@@ -13,7 +13,7 @@ A shared list of films, series and podcasts to watch, with a small page to tick 
 ```
 
 `[ ]` is not seen, `[x]` is seen, a balloon after the box means we loved it.
-`#movie`, `#series` or `#podcast` sets the type; any other `#word` is a label.
+`#movie`, `#series`, `#podcast` or `#book` sets the type; any other `#word` is a label.
 
 ## To do
 

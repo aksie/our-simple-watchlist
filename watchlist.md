@@ -1,7 +1,7 @@
 # Watchlist
 
 Eén regel per titel, nieuwste onderaan. [ ] = nog niet gezien, [x] = gezien, 🎈 = geweldig.
-Tussen haakjes staat een notitie. #movie, #series of #podcast is het soort; andere #woorden zijn labels.
+Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soort; andere #woorden zijn labels.
 
 - [ ] Niet van de wereld #podcast https://open.spotify.com/show/5LjUOFU0WrNq5rgNswPKEH
 - [ ] Serge Simonart #podcast https://open.spotify.com/show/5LRhfZrnxmkufUeBNCCWKe
