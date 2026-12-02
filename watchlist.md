@@ -454,7 +454,7 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] The Tudors (2007–2010) #movie #hiatoroc #drama #andre +2026-11-22
 - [ ] L'albero degli zoccoli #dicteert. #movie #curieus #tweeduidig #beeld #van #religie #die #zowel #kracht #geeft #en #tot #verdere #ontwikkeling #stimuleert #als #gelatenheid #tegenover #de #omstandigheden +2026-11-25
 - [ ] Listers - birdwatchers youtubers #movie +2026-12-01
-- [x] Melissa Auf der Maur, Even the Good Girls Will Cry #book #best #books #from #telegraph +2026-12-02
+- [x] 🎈 Melissa Auf der Maur, Even the Good Girls Will Cry #book #best #books #from #telegraph +2026-12-02
 - [ ] Shahrnush Parsipur, Women Without Men, translated by Faridoun Farrokh #book #best #books #from #telegraph +2026-12-02
 - [ ] Christian Kracht, Air, translated by Daniel Bowles #book #best #books #from #telegraph +2026-12-02
 - [ ] Gilded age seizoen 4 hbo #series +2026-12-02
