@@ -464,4 +464,10 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Stick comedy serie Appletv #series +2026-12-02
 - [ ] The Debut (bios Julianne Moore) #movie +2026-12-02
 - [ ] Violette (bios) #movie +2026-12-02
-- [ ] Farewells, translated by Mia Spangenberg #book #best #music #books #2026 #- #guardian +2026-12-02
+- [ ] Pirkko Saisio, The Helsinki Trilogy: Lowest Common Denominator, Backlight, The Red Book of Farewells, translated by Mia Spangenberg #book #best #music #books #2026 #- #guardian +2026-12-02
+- [ ] Stephanie Phillips, We Were Here: A History of Black People & Alternative Music #book #best #books #from #telegraph +2026-12-02
+- [ ] Daniel Dylan Wray, Groovy, Laidback and Nasty: A History Of Independent Music in Sheffield #book #best #books #from #telegraph +2026-12-02
+- [ ] David Katz, Dub Revolution: Jamaica’s Sonic Innovators and the Birth of Remix Culture (tip) #book #best #books #from #telegraph +2026-12-02
+- [ ] Sathnam Sanghera, Tonight the Music Seems So Loud: The Meaning of George Michael #book #best #books #from #telegraph +2026-12-02
+- [ ] Yáng Shuang-zi, Taiwan Travelogue, translated by Lin King #book #best #books #from #telegraph +2026-12-02
+- [ ] Intan Paramaditha, Night of a Thousand Hells, translated by Stephen Epstein and Tiffany Tsao #book #best #books #from #telegraph +2026-12-02

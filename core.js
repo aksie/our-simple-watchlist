@@ -108,13 +108,35 @@
 
   /* Shared text (a pasted list, a link, text read from a screenshot) -> title suggestions. */
   var JUNK = /^(\d{1,2}:\d{2}|[\d.,]+\s*[km]?(\s*(views|likes|replies|weergaven))?|follow|following|volgen|reply|share|thread|top|view activity.*|add your reply.*|\d+\s*[hmdu]|\d+\s*\/\s*\d+|\W+)$/i;
+  function fold(s) { return key(String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '')); }
+  /* True when two folded titles are the same thing: one sits inside the other, or they differ by a few characters (text read from an image). */
+  function sameTitle(a, b) {
+    if (a === b) return true;
+    var short = a.length <= b.length ? a : b, long = a.length <= b.length ? b : a;
+    if (short.length >= 10 && long.indexOf(short) !== -1) return true;
+    if (long.length - short.length > 3 || short.length < 8) return false;
+    var allow = Math.max(2, Math.floor(long.length * 0.04)), prev = [], cur, i, j;
+    for (j = 0; j <= short.length; j++) prev[j] = j;
+    for (i = 1; i <= long.length; i++) {
+      cur = [i]; var best = cur[0];
+      for (j = 1; j <= short.length; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (long.charAt(i - 1) === short.charAt(j - 1) ? 0 : 1));
+        if (cur[j] < best) best = cur[j];
+      }
+      if (best > allow) return false;
+      prev = cur;
+    }
+    return prev[short.length] <= allow;
+  }
+  var MAX_LINE = 160;
   function extract(text) {
-    var lines = String(text || '').split(/\r?\n/).map(tidy).filter(Boolean), out = [], seen = {}, urls = [];
+    var lines = String(text || '').split(/\r?\n/).map(tidy).filter(Boolean), out = [], folded = [], urls = [];
     function push(title, note, sure) {
-      title = tidy(title).replace(/^(\d{1,2}[.)]\s+|[-•*]\s+)/, '').replace(/[\s.,;:!–—-]+$/, '');
-      var k = key(title);
-      if (title.length < 2 || title.length > 80 || !k || seen[k]) return;
-      seen[k] = true; out.push({ title: title, note: note || '', url: '', sure: !!sure });
+      title = tidy(title).replace(/^(\d{1,2}[.)]\s+|[-•*]\s+)/, '').replace(/\s*\[[^\]]*\]?\s*$/, '').replace(/[\s.,;:!–—-]+$/, '');
+      var k = fold(title);
+      if (title.length < 2 || title.length > MAX_LINE || !k) return;
+      for (var n = 0; n < folded.length; n++) if (sameTitle(folded[n], k)) return;
+      folded.push(k); out.push({ title: title, note: note || '', url: '', sure: !!sure });
     }
     var rest = [];
     lines.forEach(function (line) {
@@ -126,9 +148,8 @@
       rest.push(line);
     });
     if (!out.length) {
-      var plain = rest.filter(function (l) { return !JUNK.test(l) && l.length >= 2 && l.length <= 70; });
-      var sure = plain.length <= 3;
-      plain.slice(0, 30).forEach(function (l) { push(l, '', sure); });
+      rest.filter(function (l) { return !JUNK.test(l) && l.length >= 2 && l.length <= MAX_LINE; }).forEach(function (l) { if (out.length < 30) push(l, '', false); });
+      if (out.length <= 3) out.forEach(function (c) { c.sure = true; });
     }
     if (!out.length && urls.length) {
       var name = '';
