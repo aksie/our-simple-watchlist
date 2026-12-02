@@ -463,3 +463,4 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Pride and prejudice serie netflix #series +2026-12-02
 - [ ] Stick comedy serie Appletv #series +2026-12-02
 - [ ] The Debut (bios Julianne Moore) #movie +2026-12-02
+- [ ] Violette (bios) #movie +2026-12-02
