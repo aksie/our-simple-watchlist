@@ -13,7 +13,7 @@ A shared list of films, series, podcasts and books to watch, hear or read, with 
 ```
 
 `[ ]` is not seen, `[x]` is seen, a balloon after the box means we loved it.
-`#movie`, `#series`, `#podcast` or `#book` sets the type; any other `#word` is a label.
+`#movie`, `#series`, `#podcast` or `#book` sets the type; any other `#word` is a label. A label with spaces is written with underscores: `#best_books` shows as "best books". In the page, labels are typed separated by `;`.
 
 ## To do
 

@@ -189,7 +189,7 @@ dl { margin: 0; }
     <div class="edit" id="editBox" hidden>
       <div class="field"><label for="editTitle">Title</label><input id="editTitle" type="text"></div>
       <div class="field"><label for="editNote">Note</label><input id="editNote" type="text" placeholder="Platform, who tipped it, anything"></div>
-      <div class="field"><label for="editTags">Labels, separated by spaces</label><input id="editTags" type="text" placeholder="cosy thriller"></div>
+      <div class="field"><label for="editTags">Labels, separated by ;</label><input id="editTags" type="text" placeholder="cosy; best books 2026"></div>
       <div class="field"><label for="editLinks">Other links, separated by spaces</label><input id="editLinks" type="text" placeholder="Spotify, Podimo or any other address" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
       <div class="field"><label for="editImdb">IMDb link, optional</label><input id="editImdb" type="text" placeholder="Paste the film's IMDb address" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
       <div class="group"><div class="label">Type</div><div class="pills" id="editTypes">
@@ -213,7 +213,7 @@ dl { margin: 0; }
       <button class="pill" type="button" data-v="movie">Movie</button><button class="pill" type="button" data-v="series">Series</button><button class="pill" type="button" data-v="podcast">Podcast</button><button class="pill" type="button" data-v="book">Book</button>
     </div></div>
     <div class="field"><label for="addNote">Note, optional</label><input id="addNote" type="text" placeholder="Platform, who tipped it, anything"></div>
-    <div class="field"><label for="addTags">Labels, optional</label><input id="addTags" type="text" placeholder="cosy thriller"></div>
+    <div class="field"><label for="addTags">Labels, optional, separated by ;</label><input id="addTags" type="text" placeholder="cosy; best books 2026"></div>
     <button class="primary" type="submit" style="flex:none">Add</button>
   </form>
 </div>
@@ -233,7 +233,7 @@ dl { margin: 0; }
     <div class="group"><div class="label">Type for these</div><div class="pills" id="inboxTypes">
       <button class="pill" data-v="movie">Movie</button><button class="pill" data-v="series">Series</button><button class="pill" data-v="podcast">Podcast</button><button class="pill" data-v="book">Book</button>
     </div></div>
-    <div class="field"><label for="inboxTags">Labels for these, optional</label><input id="inboxTags" type="text" placeholder="cosy thriller"></div>
+    <div class="field"><label for="inboxTags">Labels for these, optional, separated by ;</label><input id="inboxTags" type="text" placeholder="cosy; best books 2026"></div>
     <div class="actions">
       <button class="primary" id="inboxAdd">Add</button>
       <button class="secondary danger" id="inboxDiscard">Discard</button>
@@ -263,7 +263,7 @@ dl { margin: 0; }
   </form>
 </div>
 
-<script src="core.js?v=5"></script>
+<script src="core.js?v=6"></script>
 <script>
 (function () {
   'use strict';
@@ -505,7 +505,7 @@ dl { margin: 0; }
   $('editBtn').addEventListener('click', function () {
     var box = $('editBox'), it = state.open, show = box.hidden;
     box.hidden = !show; $('editBtn').setAttribute('aria-expanded', String(show));
-    if (show) { $('editTitle').value = it.title; $('editNote').value = it.note; $('editTags').value = it.tags.join(' '); $('editLinks').value = (it.links || []).join(' '); $('editImdb').value = it.imdb ? 'https://www.imdb.com/title/' + it.imdb + '/' : ''; editType = it.type; paintEditTypes(); $('editTitle').focus(); }
+    if (show) { $('editTitle').value = it.title; $('editNote').value = it.note; $('editTags').value = it.tags.join('; '); $('editLinks').value = (it.links || []).join(' '); $('editImdb').value = it.imdb ? 'https://www.imdb.com/title/' + it.imdb + '/' : ''; editType = it.type; paintEditTypes(); $('editTitle').focus(); }
   });
   function paintEditTypes() { $('editTypes').querySelectorAll('.pill').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === editType)); }); }
   $('editTypes').addEventListener('click', function (e) { var b = e.target.closest('.pill'); if (!b) return; editType = b.dataset.v; paintEditTypes(); });
@@ -514,7 +514,7 @@ dl { margin: 0; }
     if (!title) { toast('A title cannot be empty'); return; }
     var newKey = C.key(title);
     if (newKey !== key && state.items.some(function (x) { return C.key(x.title) === newKey; })) { toast('Another entry already has that title'); return; }
-    var tags = $('editTags').value.toLowerCase().split(/[\s,#]+/).filter(Boolean);
+    var tags = C.labels($('editTags').value);
     commit({ kind: 'patch', key: key, patch: { title: title, note: C.tidyNote($('editNote').value), tags: tags, type: editType, imdb: C.imdbId($('editImdb').value), links: $('editLinks').value.split(/\s+/).filter(function (u) { return /^https?:\/\/\S+$/i.test(u); }) } });
     $('editBox').hidden = true; $('editBtn').setAttribute('aria-expanded', 'false'); reopen(newKey); toast('Saved');
   });
@@ -567,7 +567,7 @@ dl { margin: 0; }
     var item = C.fromInput(raw, state.addType || C.guessType(raw + ' ' + note), C.today());
     if (!item) { toast('Type a title first'); $('addInput').focus(); return; }
     if (C.tidy(note)) item.note = C.tidyNote([item.note, note].filter(Boolean).join(', '));
-    $('addTags').value.toLowerCase().split(/[\s,#]+/).filter(Boolean).forEach(function (g) { if (item.tags.indexOf(g) === -1) item.tags.push(g); });
+    C.labels($('addTags').value).forEach(function (g) { if (item.tags.indexOf(g) === -1) item.tags.push(g); });
     var key = C.key(item.title);
     var existing = state.items.find(function (x) { return C.key(x.title) === key; });
     if (existing) { toast('Already on the list' + (existing.seen ? ', marked as seen' : '')); return; }
@@ -647,7 +647,7 @@ dl { margin: 0; }
   $('inboxTypes').addEventListener('click', function (e) { var b = e.target.closest('.pill'); if (!b) return; inbox.type = inbox.type === b.dataset.v ? null : b.dataset.v; paintInbox(); });
   $('inboxAdd').addEventListener('click', function () {
     var type = inbox.type || inbox.guess, added = 0;
-    var tags = $('inboxTags').value.toLowerCase().split(/[\s,#]+/).filter(Boolean);
+    var tags = C.labels($('inboxTags').value);
     inbox.cands.forEach(function (c) {
       if (!c.on) return;
       var item = C.fromInput(c.title, type, C.today()); if (!item || onList(item.title)) return;

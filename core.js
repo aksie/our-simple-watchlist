@@ -8,6 +8,17 @@
   function tidyNote(s) { return tidy(String(s || '').replace(/[()]/g, ', ').replace(/\s#/g, ' ')).replace(/(\s*,)+\s*$/, '').replace(/^,\s*/, ''); }
   function key(title) { return String(title || '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, ''); }
 
+  /* A label may hold spaces. In the file a space is written as an underscore: "best books" <-> #best_books */
+  function unscore(s) { return tidy(String(s || '').replace(/_/g, ' ')); }
+  /* Labels typed by a person: separated by ; (or line breaks), spaces allowed inside. Also accepts a ready-made list. */
+  function labels(input) {
+    var parts = Array.isArray(input) ? input : String(input || '').split(/[;\n]+/), out = [];
+    parts.forEach(function (raw) {
+      var l = unscore(String(raw).toLowerCase().replace(/[^\p{L}\p{N}_ -]+/gu, ' '));
+      if (l && TYPES.indexOf(l) === -1 && out.indexOf(l) === -1) out.push(l);
+    });
+    return out;
+  }
   function parse(text) {
     var head = [], items = [], started = false;
     String(text || '').split(/\r?\n/).forEach(function (raw) {
@@ -22,7 +33,9 @@
       rest = rest.replace(/\s\+(\d{4}-\d{2}-\d{2})(?=\s|$)/, function (_, d) { it.added = d; return ''; });
       rest = rest.replace(/\s#([\p{L}\p{N}_-]+)(?=\s|$)/gu, function (_, t) {
         var l = t.toLowerCase();
-        if (TYPES.indexOf(l) !== -1) it.type = l; else if (it.tags.indexOf(l) === -1) it.tags.push(l);
+        if (TYPES.indexOf(l) !== -1) { it.type = l; return ''; }
+        l = unscore(l);
+        if (l && it.tags.indexOf(l) === -1) it.tags.push(l);
         return '';
       });
       rest = tidy(rest);
@@ -38,7 +51,7 @@
     var s = '- [' + (it.seen ? 'x' : ' ') + '] ' + (it.loved ? BALLOON + ' ' : '') + it.title;
     if (it.note) s += ' (' + it.note + ')';
     s += ' #' + it.type;
-    (it.tags || []).forEach(function (t) { s += ' #' + t; });
+    labels(it.tags || []).forEach(function (t) { s += ' #' + t.replace(/ /g, '_'); });
     if (it.added) s += ' +' + it.added;
     if (it.imdb) s += ' imdb:' + it.imdb;
     (it.links || []).forEach(function (u) { s += ' ' + u; });
@@ -61,7 +74,7 @@
   function fromInput(raw, type, today) {
     var s = ' ' + tidy(raw), tags = [], links = [];
     s = s.replace(/\s(https?:\/\/\S+)/g, function (_, u) { if (links.indexOf(u) === -1) links.push(u); return ''; });
-    s = s.replace(/\s#([\p{L}\p{N}_-]+)/gu, function (_, t) { var l = t.toLowerCase(); if (TYPES.indexOf(l) !== -1) type = l; else if (tags.indexOf(l) === -1) tags.push(l); return ''; });
+    s = s.replace(/\s#([\p{L}\p{N}_-]+)/gu, function (_, t) { var l = t.toLowerCase(); if (TYPES.indexOf(l) !== -1) { type = l; return ''; } l = unscore(l); if (l && tags.indexOf(l) === -1) tags.push(l); return ''; });
     s = tidy(s);
     var title = s, note = '', p = s.indexOf('(');
     if (p > 0) { title = s.slice(0, p); note = s.slice(p + 1); }
@@ -160,6 +173,6 @@
     return out;
   }
 
-  var api = { imdbId: imdbId, extract: extract, parse: parse, serialize: serialize, line: line, key: key, tidy: tidy, tidyNote: tidyNote, guessType: guessType, fromInput: fromInput, apply: apply, today: today, prettyDate: prettyDate, toBase64: toBase64, fromBase64: fromBase64 };
+  var api = { labels: labels, imdbId: imdbId, extract: extract, parse: parse, serialize: serialize, line: line, key: key, tidy: tidy, tidyNote: tidyNote, guessType: guessType, fromInput: fromInput, apply: apply, today: today, prettyDate: prettyDate, toBase64: toBase64, fromBase64: fromBase64 };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.WatchCore = api;
 })(typeof window !== 'undefined' ? window : this);

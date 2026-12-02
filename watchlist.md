@@ -450,13 +450,13 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Tony (bios, Anthony Bourdain, 2026, Matt Johnson) #movie #biopic #drama imdb:tt33095251
 - [ ] Coherence (2013, James Ward Byrkit, IMDb 7.2) #movie #scifi #thriller +2026-11-21 imdb:tt2866360
 - [ ] Black radio - Robert glasper jazz hiohop #podcast +2026-11-21
-- [ ] The Boroughs op #movie #sf #vind #andre #leuk +2026-11-22
-- [ ] The Tudors (2007–2010) #movie #hiatoroc #drama #andre +2026-11-22
-- [ ] L'albero degli zoccoli #dicteert. #movie #curieus #tweeduidig #beeld #van #religie #die #zowel #kracht #geeft #en #tot #verdere #ontwikkeling #stimuleert #als #gelatenheid #tegenover #de #omstandigheden +2026-11-25
+- [ ] The Boroughs op (vind andre leuk) #movie #sf +2026-11-22
+- [ ] The Tudors (2007–2010; hiatoroc; andre) #movie #drama +2026-11-22
+- [ ] L'albero degli zoccoli (curieus tweeduidig beeld van religie die zowel kracht geeft en tot verdere ontwikkeling stimuleert als gelatenheid tegenover de omstandigheden) #movie +2026-11-25
 - [ ] Listers - birdwatchers youtubers #movie +2026-12-01
-- [x] 🎈 Even the Good Girls Will Cry (Melissa Auf der Maur) #book #best #books #from #telegraph +2026-12-02
-- [ ] Women Without Men (Shahrnush Parsipur, translated by Faridoun Farrokh) #book #best #books #from #telegraph +2026-12-02
-- [ ] Air (Christian Kracht, translated by Daniel Bowles) #book #best #books #from #telegraph +2026-12-02
+- [x] 🎈 Even the Good Girls Will Cry (Melissa Auf der Maur) #book #guardian_best_books_2026 #music +2026-12-02
+- [ ] Women Without Men (Shahrnush Parsipur, translated by Faridoun Farrokh) #book #guardian_best_books_2026 #translated_fiction +2026-12-02
+- [ ] Air (Christian Kracht, translated by Daniel Bowles) #book #guardian_best_books_2026 #translated_fiction +2026-12-02
 - [ ] Gilded age seizoen 4 hbo #series +2026-12-02
 - [ ] Midnight diner. Netflix #series +2026-12-02
 - [ ] Pro Deo NPO #series +2026-12-02
@@ -464,10 +464,10 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Stick comedy serie Appletv #series +2026-12-02
 - [ ] The Debut (bios Julianne Moore) #movie +2026-12-02
 - [ ] Violette (bios) #movie +2026-12-02
-- [ ] The Helsinki Trilogy: Lowest Common Denominator, Backlight, The Red Book of Farewells (Pirkko Saisio, translated by Mia Spangenberg) #book #best #music #books #2026 #- #guardian +2026-12-02
-- [ ] We Were Here: A History of Black People & Alternative Music (Stephanie Phillips) #book #best #books #from #telegraph +2026-12-02
-- [ ] Groovy, Laidback and Nasty: A History Of Independent Music in Sheffield (Daniel Dylan Wray) #book #best #books #from #telegraph +2026-12-02
-- [ ] Dub Revolution: Jamaica’s Sonic Innovators and the Birth of Remix Culture (David Katz; tip) #book #best #books #from #telegraph +2026-12-02
-- [ ] Tonight the Music Seems So Loud: The Meaning of George Michael (Sathnam Sanghera) #book #best #books #from #telegraph +2026-12-02
-- [ ] Taiwan Travelogue (Yáng Shuang-zi, translated by Lin King) #book #best #books #from #telegraph +2026-12-02
-- [ ] Night of a Thousand Hells (Intan Paramaditha, translated by Stephen Epstein and Tiffany Tsao) #book #best #books #from #telegraph +2026-12-02
+- [ ] The Helsinki Trilogy: Lowest Common Denominator, Backlight, The Red Book of Farewells (Pirkko Saisio, translated by Mia Spangenberg) #book #guardian_best_books_2026 #translated_fiction +2026-12-02
+- [ ] We Were Here: A History of Black People & Alternative Music (Stephanie Phillips) #book #guardian_best_books_2026 #music +2026-12-02
+- [ ] Groovy, Laidback and Nasty: A History Of Independent Music in Sheffield (Daniel Dylan Wray) #book #guardian_best_books_2026 #music +2026-12-02
+- [ ] Dub Revolution: Jamaica’s Sonic Innovators and the Birth of Remix Culture (David Katz; tip) #book #guardian_best_books_2026 #music +2026-12-02
+- [ ] Tonight the Music Seems So Loud: The Meaning of George Michael (Sathnam Sanghera) #book #guardian_best_books_2026 #music +2026-12-02
+- [ ] Taiwan Travelogue (Yáng Shuang-zi, translated by Lin King) #book #guardian_best_books_2026 #translated_fiction +2026-12-02
+- [ ] Night of a Thousand Hells (Intan Paramaditha, translated by Stephen Epstein and Tiffany Tsao) #book #guardian_best_books_2026 #translated_fiction +2026-12-02
