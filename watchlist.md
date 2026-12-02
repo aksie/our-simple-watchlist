@@ -469,5 +469,5 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Groovy, Laidback and Nasty: A History Of Independent Music in Sheffield (Daniel Dylan Wray) #book #guardian_best_books_2026 #music +2026-12-02
 - [ ] Dub Revolution: Jamaica’s Sonic Innovators and the Birth of Remix Culture (David Katz; tip) #book #guardian_best_books_2026 #music +2026-12-02
 - [ ] Tonight the Music Seems So Loud: The Meaning of George Michael (Sathnam Sanghera) #book #guardian_best_books_2026 #music +2026-12-02
-- [ ] Taiwan Travelogue (Yáng Shuang-zi, translated by Lin King) #book #guardian_best_books_2026 #translated_fiction +2026-12-02
+- [x] Taiwan Travelogue (Yáng Shuang-zi, translated by Lin King) #book #guardian_best_books_2026 #translated_fiction +2026-12-02
 - [ ] Night of a Thousand Hells (Intan Paramaditha, translated by Stephen Epstein and Tiffany Tsao) #book #guardian_best_books_2026 #translated_fiction +2026-12-02
