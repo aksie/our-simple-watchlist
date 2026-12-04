@@ -437,7 +437,7 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Singin' in the Rain (1952, Gene Kelly & Stanley Donen, IMDb 8.3) #movie #cosy #feelgood #musical #comedy +2026-11-21 imdb:tt0045152
 - [ ] The Straight Story (1999, David Lynch, IMDb 8.0) #movie #cosy #feelgood #drama +2026-11-21
 - [ ] Adults (serie disney) #series
-- [x] Wild horse nine (bios, 2026, Martin McDonagh) #movie #comedy #thriller imdb:tt15799564
+- [x] 🎈 Wild horse nine (bios, 2026, Martin McDonagh) #movie #comedy #thriller imdb:tt15799564
 - [x] 🎈 Small prophets (apple tv) #series
 - [ ] Wildwood (stopmotion, bios, 2026, Travis Knight) #movie #animation #fantasy
 - [ ] Lupin 4 (netflix) #series
