@@ -472,3 +472,4 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [x] 🎈 Taiwan Travelogue (Yáng Shuang-zi, translated by Lin King) #book #guardian_best_books_2026 #translated_fiction +2026-12-02
 - [ ] Night of a Thousand Hells (Intan Paramaditha, translated by Stephen Epstein and Tiffany Tsao) #book #guardian_best_books_2026 #translated_fiction +2026-12-02
 - [ ] Minotaur #movie #jeroen +2026-12-04
+- [ ] Nation of strangers, Telekuran (Jeroen) #book +2026-12-04
