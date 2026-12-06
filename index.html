@@ -291,6 +291,7 @@ dl { margin: 0; }
 
   var state = { head: '', items: [], view: { show: 'unseen', type: 'all', sort: 'added', group: true, who: 'all' }, open: null, addType: null };
   try { var v = JSON.parse(store.get('watchlist-view') || 'null'); if (v) Object.assign(state.view, v); } catch (e) {}
+  if (!C.people.some(function (x) { return x.id === state.view.who; })) state.view.who = 'all';
 
   /* ---------- storage: this phone (preview) or a GitHub file ---------- */
   var gh = null;
@@ -378,7 +379,7 @@ dl { margin: 0; }
     var list = state.items.map(function (it, i) { return { it: it, i: i }; }).filter(function (x) {
       var it = x.it;
       if (v.type !== 'all' && it.type !== v.type) return false;
-      if (v.who === 'both' ? !!it.who : (v.who !== 'all' && it.who !== v.who)) return false;
+      if (isPerson(v.who) && it.who && it.who !== v.who) return false; /* a person's view: shared titles plus their own */
       if (v.show === 'unseen') return !it.seen;
       if (v.show === 'seen') return it.seen;
       if (v.show === 'loved') return it.loved;
@@ -415,7 +416,7 @@ dl { margin: 0; }
     var v = state.view, list = visible(), root = $('list');
     root.textContent = '';
     var typeText = v.type === 'all' ? '' : ' · ' + TYPE_LABEL[v.type];
-    var whoText = v.who === 'all' ? '' : ' · ' + (v.who === 'both' ? 'Shared' : personName(v.who) + ' only');
+    var whoText = isPerson(v.who) ? ' · For ' + personName(v.who) : '';
     $('summary').textContent = SHOW_LABEL[v.show] + typeText + whoText + ' · ' + list.length + (v.sort === 'az' ? ' · A to Z' : ' · newest first');
     if (!list.length) {
       var p = document.createElement('p'); p.className = 'empty';
@@ -456,6 +457,7 @@ dl { margin: 0; }
 
   /* ---------- for whom, and who is done ---------- */
   var PEOPLE = C.people, pick = { edit: '', add: '', inbox: '' };
+  function isPerson(id) { return C.people.some(function (x) { return x.id === id; }); }
   function personName(id) { var p = PEOPLE.filter(function (x) { return x.id === id; })[0]; return p ? p.name : id; }
   function pillBtn(v, text) { var b = document.createElement('button'); b.type = 'button'; b.className = 'pill'; b.dataset.v = v; b.textContent = text; return b; }
   function paintPick(slot) { $(slot + 'Who').querySelectorAll('.pill').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === pick[slot])); }); }
@@ -468,8 +470,8 @@ dl { margin: 0; }
   });
   (function () {
     var box = $('whoPills');
-    box.appendChild(pillBtn('all', 'All')); box.appendChild(pillBtn('both', 'Shared'));
-    PEOPLE.forEach(function (p) { box.appendChild(pillBtn(p.id, p.name + ' only')); });
+    box.appendChild(pillBtn('all', 'All'));
+    PEOPLE.forEach(function (p) { box.appendChild(pillBtn(p.id, p.name)); });
     var by = $('byPills');
     PEOPLE.forEach(function (p) { by.appendChild(pillBtn(p.id, p.name)); });
     by.addEventListener('click', function (e) {
