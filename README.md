@@ -15,6 +15,8 @@ A shared list of films, series, podcasts and books to watch, hear or read, with 
 `[ ]` is not seen, `[x]` is seen, a balloon after the box means we loved it.
 `#movie`, `#series`, `#podcast` or `#book` sets the type; any other `#word` is a label. A label with spaces is written with underscores: `#best_books` shows as "best books". In the page, labels are typed separated by `;`.
 
+`@stefan` or `@esther` marks a title as meant for one person only. `done:stefan` or `done:esther` says that one of the two has already seen, heard or read it; a ticked box means both have. The two names are set at the top of `core.js`.
+
 ## To do
 
 Nightly job (not built yet). One scheduled run that looks things up and writes

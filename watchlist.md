@@ -473,3 +473,48 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Night of a Thousand Hells (Intan Paramaditha, translated by Stephen Epstein and Tiffany Tsao) #book #guardian_best_books_2026 #translated_fiction +2026-12-02
 - [ ] Minotaur #movie #jeroen +2026-12-04
 - [ ] Nation of strangers, Telekuran (Jeroen) #book +2026-12-04
+- [ ] Mijn dagboek (Kamiel Beerland; author name unsure) #book #wielerboeken #award_show @stefan +2026-12-06
+- [ ] Ik wil leven (Kamiel Beerland, 1948; author name unsure; Overige categorie nominee) #book #wielerboeken #award_show @stefan +2026-12-06
+- [ ] Slipstroom (Arthur van den Boogaard; Overige categorie nominee) #book #wielerboeken #award_show @stefan +2026-12-06
+- [ ] Wielerhart (Daniel Dencik, 2021; Overige categorie winner) #book #wielerboeken #award_show @stefan +2026-12-06
+- [ ] Schoon genoeg (Thomas Dekker; Affreus Award nominee) #book #wielerboeken #award_show @stefan +2026-12-06
+- [ ] Mijn verhaal (Floyd Landis; Affreus Award winner) #book #wielerboeken #award_show @stefan +2026-12-06
+- [ ] Elke seconde telt (Lance Armstrong; mentioned in passing) #book #wielerboeken #award_show @stefan +2026-12-06
+- [ ] Door de pijngrens (Lance Armstrong; Affreus Award nominee) #book #wielerboeken #award_show @stefan +2026-12-06
+- [ ] Fabio en Julius (Menno Haanstra; Inventief Award nominee) #book #wielerboeken #award_show @stefan +2026-12-06
+- [ ] Kings of the Mountains (Matt Rendell; Inventief Award nominee) #book #wielerboeken #award_show @stefan +2026-12-06
+- [ ] De fiets van Lautrec (Jan Boesman; Inventief Award winner) #book #wielerboeken #award_show @stefan +2026-12-06
+- [ ] De vliegende … en de kleine koningin (Jan Boesman; about Major Taylor; one word of the title is missing; nostalgia award nominee) #book #wielerboeken #award_show @stefan +2026-12-06
+- [ ] Demain, on roule (Jean Bobet; English: Tomorrow, We Ride; nostalgia award winner) #book #wielerboeken #award_show @stefan +2026-12-06
+- [ ] Daar was 't (Pierre Huyskens; biography of Kees Pellenaars; nostalgia award nominee) #book #wielerboeken #award_show @stefan +2026-12-06
+- [ ] De wielermaffia (Tyler Hamilton & Daniel Coyle; Brisant Award winner) #book #wielerboeken #award_show @stefan +2026-12-06
+- [ ] Prikken en slikken (Willy Voet; Brisant Award nominee) #book #wielerboeken #award_show @stefan +2026-12-06
+- [ ] Cat (Freya North, 1999; chicklit set at the Tour) #book #wielerboeken #fiction @stefan +2026-12-06
+- [ ] Opkomst en ondergang van de zwarte trui (Bob den Uyl, 1982) #book #wielerboeken #fiction @stefan +2026-12-06
+- [ ] De proloog (Bert Wagendorp, 1995) #book #wielerboeken #fiction @stefan +2026-12-06
+- [ ] De troostprijs is een gele trui (Jan Cottaar, 1962) #book #wielerboeken #fiction @stefan +2026-12-06
+- [ ] Verhalen uit de bezemwagen (Lidewey's own) #book #wielerboeken #cycling_history @stefan +2026-12-06
+- [ ] Pellegrina (Lidewey's own) #book #wielerboeken #cycling_history @stefan +2026-12-06
+- [ ] Memoires van het peloton (Aart Aarsbergen & Peter Nijssen; portraits of the great champions; title unsure) #book #wielerboeken #cycling_history @stefan +2026-12-06
+- [ ] De Ronde van Italië 2007 (Erik Brouwer; De Muur's repeat of the Buzzati experiment at the 2007 Giro; real title is De Ronde van Italië) #book #wielerboeken #reportage @stefan +2026-12-06
+- [ ] Tour de France: ein Erlebnisbericht (Kurt Stöpel, 1952, German only) #book #wielerboeken #reportage @stefan +2026-12-06
+- [ ] Het laatste geel (Maarten Kolsloot; the Rabobank years; title unsure) #book #wielerboeken #reportage @stefan +2026-12-06
+- [ ] Buiten de lijn (Frank's own) #book #wielerboeken #biography @stefan +2026-12-06
+- [ ] Uit koers 1 en 2 (Frank's own) #book #wielerboeken #biography @stefan +2026-12-06
+- [ ] De kampioen van Colombia (Gabriel García Márquez; 1955 newspaper series on Ramón Hoyos, Lidewey's pick) #book #wielerboeken #biography @stefan +2026-12-06
+- [ ] Mijn gevecht (Thijs Zonneveld & Thomas Dekker, 2016; also Brisant Award nominee) #book #wielerboeken #biography @stefan +2026-12-06
+- [ ] The Race Against the Stasi (Herbie Sykes) #book #wielerboeken #biography @stefan +2026-12-06
+- [ ] Olympic Gangster (Matt Rendell; about José Beyaert) #book #wielerboeken #biography @stefan +2026-12-06
+- [ ] De Tank (Bram Tankink) #book #wielerboeken #classics @stefan +2026-12-06
+- [ ] De Tour van 80 (Mart Smeets) #book #wielerboeken #classics @stefan +2026-12-06
+- [ ] De kopgroep (Mart Smeets) #book #wielerboeken #classics @stefan +2026-12-06
+- [ ] Van Santander naar Santander (Peter Winnen, 2000; called the best of the writing ex-riders) #book #wielerboeken #classics @stefan +2026-12-06
+- [ ] Wij waren allemaal goden (Benjo Maso, 2003) #book #wielerboeken #classics @stefan +2026-12-06
+- [ ] Het zweet der goden (Benjo Maso) #book #wielerboeken #classics @stefan +2026-12-06
+- [ ] Pijn is genot (Jan Siebelink, 1992) #book #wielerboeken #classics @stefan +2026-12-06
+- [ ] 43 wielerverhalen (Tim Krabbé) #book #wielerboeken #classics @stefan +2026-12-06
+- [ ] De renner (Tim Krabbé, 1978; Frank's starter pick for a 15-year-old) #book #wielerboeken #classics @stefan +2026-12-06
+- [ ] De Ronde van Italië (Dino Buzzati, Giro 1949) #book #wielerboeken #classics @stefan +2026-12-06
+- [ ] Te midden der kampioenen (Joris van den Bergh) #book #wielerboeken #classics @stefan +2026-12-06
+- [ ] Dwangarbeiders van de weg (Albert Londres) #book #wielerboeken #classics @stefan +2026-12-06
+- [ ] Le Surmâle (Alfred Jarry, 1902) #book #wielerboeken #classics @stefan +2026-12-06

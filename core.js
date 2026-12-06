@@ -3,6 +3,18 @@
   'use strict';
   var TYPES = ['movie', 'series', 'podcast', 'book'];
   var BALLOON = '🎈';
+  /* The people sharing this list. Change the two names here; ids are lowercase, without spaces. */
+  var PEOPLE = [{ id: 'stefan', name: 'Stefan' }, { id: 'esther', name: 'Esther' }];
+  var IDS = PEOPLE.map(function (p) { return p.id; });
+  var WHO_RE = new RegExp('\\s@(' + IDS.join('|') + ')(?=\\s|$)', 'i');
+  var BY_RE = new RegExp('\\sdone:(' + IDS.join('|') + ')(?=\\s|$)', 'gi');
+  /* Keeps "for whom" and "who is done" consistent: a ticked entry or one meant for a single person needs no separate flags. */
+  function settle(it) {
+    it.who = IDS.indexOf(it.who) !== -1 ? it.who : '';
+    it.by = (it.by || []).filter(function (id, n, a) { return IDS.indexOf(id) !== -1 && a.indexOf(id) === n; });
+    if (it.seen || it.who) it.by = [];
+    return it;
+  }
 
   function tidy(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
   function tidyNote(s) { return tidy(String(s || '').replace(/[()]/g, ', ').replace(/\s#/g, ' ')).replace(/(\s*,)+\s*$/, '').replace(/^,\s*/, ''); }
@@ -26,7 +38,9 @@
       if (!m) { if (!started) head.push(raw); return; }
       started = true;
       var rest = ' ' + m[2];
-      var it = { seen: m[1] !== ' ', loved: false, title: '', note: '', type: 'movie', tags: [], added: '', links: [], imdb: '' };
+      var it = { seen: m[1] !== ' ', loved: false, title: '', note: '', type: 'movie', tags: [], added: '', links: [], imdb: '', who: '', by: [] };
+      rest = rest.replace(WHO_RE, function (_, w) { it.who = w.toLowerCase(); return ''; });
+      rest = rest.replace(BY_RE, function (_, w) { it.by.push(w.toLowerCase()); return ''; });
       rest = rest.replace(/\simdb:(tt\d{5,10})(?=\s|$)/i, function (_, id) { it.imdb = id.toLowerCase(); return ''; });
       if (rest.indexOf(BALLOON) !== -1) { it.loved = true; rest = rest.replace(BALLOON, ' '); }
       rest = rest.replace(/\s(https?:\/\/\S+)/g, function (_, u) { if (it.links.indexOf(u) === -1) it.links.push(u); return ''; });
@@ -42,7 +56,7 @@
       var p = rest.indexOf(' (');
       if (p > 0 && rest.charAt(rest.length - 1) === ')') { it.title = tidy(rest.slice(0, p)); it.note = tidy(rest.slice(p + 2, -1)); }
       else it.title = rest;
-      if (it.title) items.push(it);
+      if (it.title) items.push(settle(it));
     });
     return { head: head.join('\n').replace(/\n+$/, ''), items: items };
   }
@@ -52,6 +66,8 @@
     if (it.note) s += ' (' + it.note + ')';
     s += ' #' + it.type;
     labels(it.tags || []).forEach(function (t) { s += ' #' + t.replace(/ /g, '_'); });
+    if (it.who && IDS.indexOf(it.who) !== -1) s += ' @' + it.who;
+    else if (!it.seen) (it.by || []).forEach(function (id) { if (IDS.indexOf(id) !== -1) s += ' done:' + id; });
     if (it.added) s += ' +' + it.added;
     if (it.imdb) s += ' imdb:' + it.imdb;
     (it.links || []).forEach(function (u) { s += ' ' + u; });
@@ -72,7 +88,8 @@
   }
 
   function fromInput(raw, type, today) {
-    var s = ' ' + tidy(raw), tags = [], links = [];
+    var s = ' ' + tidy(raw), tags = [], links = [], who = '';
+    s = s.replace(WHO_RE, function (_, w) { who = w.toLowerCase(); return ''; });
     s = s.replace(/\s(https?:\/\/\S+)/g, function (_, u) { if (links.indexOf(u) === -1) links.push(u); return ''; });
     s = s.replace(/\s#([\p{L}\p{N}_-]+)/gu, function (_, t) { var l = t.toLowerCase(); if (TYPES.indexOf(l) !== -1) { type = l; return ''; } l = unscore(l); if (l && tags.indexOf(l) === -1) tags.push(l); return ''; });
     s = tidy(s);
@@ -83,7 +100,7 @@
     title = title.charAt(0).toUpperCase() + title.slice(1);
     var imdb = '';
     links = links.filter(function (u) { if (!imdb && /imdb\.com/i.test(u) && imdbId(u)) { imdb = imdbId(u); return false; } return true; });
-    return { seen: false, loved: false, title: title, note: tidyNote(note), type: TYPES.indexOf(type) !== -1 ? type : 'movie', tags: tags, added: today || '', links: links, imdb: imdb };
+    return { seen: false, loved: false, title: title, note: tidyNote(note), type: TYPES.indexOf(type) !== -1 ? type : 'movie', tags: tags, added: today || '', links: links, imdb: imdb, who: who, by: [] };
   }
 
   /* One change, described so it can be replayed on a fresher copy of the list. */
@@ -91,14 +108,14 @@
     var i = -1, n;
     if (op.kind === 'add') {
       for (n = 0; n < items.length; n++) if (key(items[n].title) === key(op.item.title)) return false;
-      var copy = Object.assign({}, op.item, { tags: (op.item.tags || []).slice(), links: (op.item.links || []).slice() });
+      var copy = settle(Object.assign({}, op.item, { tags: (op.item.tags || []).slice(), links: (op.item.links || []).slice(), by: (op.item.by || []).slice() }));
       if (typeof op.at === 'number' && op.at >= 0 && op.at <= items.length) items.splice(op.at, 0, copy); else items.push(copy);
       return true;
     }
     for (n = 0; n < items.length; n++) if (key(items[n].title) === op.key) { i = n; break; }
     if (i === -1) return false;
     if (op.kind === 'remove') { items.splice(i, 1); return true; }
-    if (op.kind === 'patch') { Object.assign(items[i], op.patch); if (op.patch.tags) items[i].tags = op.patch.tags.slice(); if (op.patch.links) items[i].links = op.patch.links.slice(); return true; }
+    if (op.kind === 'patch') { Object.assign(items[i], op.patch); if (op.patch.tags) items[i].tags = op.patch.tags.slice(); if (op.patch.links) items[i].links = op.patch.links.slice(); if (op.patch.by) items[i].by = op.patch.by.slice(); settle(items[i]); return true; }
     return false;
   }
 
@@ -173,6 +190,6 @@
     return out;
   }
 
-  var api = { labels: labels, imdbId: imdbId, extract: extract, parse: parse, serialize: serialize, line: line, key: key, tidy: tidy, tidyNote: tidyNote, guessType: guessType, fromInput: fromInput, apply: apply, today: today, prettyDate: prettyDate, toBase64: toBase64, fromBase64: fromBase64 };
+  var api = { people: PEOPLE, labels: labels, imdbId: imdbId, extract: extract, parse: parse, serialize: serialize, line: line, key: key, tidy: tidy, tidyNote: tidyNote, guessType: guessType, fromInput: fromInput, apply: apply, today: today, prettyDate: prettyDate, toBase64: toBase64, fromBase64: fromBase64 };
   if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.WatchCore = api;
 })(typeof window !== 'undefined' ? window : this);

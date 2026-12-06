@@ -46,6 +46,7 @@ h1 { margin: 0; font-family: var(--display); font-size: 26px; font-weight: 700; 
 .panel { display: flex; flex-direction: column; gap: 14px; padding: 16px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); }
 .panel[hidden] { display: none; }
 .group { display: flex; flex-direction: column; gap: 8px; }
+.group[hidden] { display: none; }
 .label { font-size: 13px; font-weight: 600; color: var(--muted); }
 .pills { display: flex; flex-wrap: wrap; gap: 8px; }
 .pill { height: 44px; padding: 0 14px; border-radius: 22px; border: 1px solid var(--edge); background: transparent; font-size: 13px; font-weight: 500; }
@@ -140,6 +141,7 @@ dl { margin: 0; }
     <div class="group"><div class="label">Type</div><div class="pills" data-key="type">
       <button class="pill" data-v="all">All</button><button class="pill" data-v="movie">Movies</button><button class="pill" data-v="series">Series</button><button class="pill" data-v="podcast">Podcasts</button><button class="pill" data-v="book">Books</button>
     </div></div>
+    <div class="group"><div class="label">For</div><div class="pills" data-key="who" id="whoPills"></div></div>
     <div class="group"><div class="label">Sort</div><div class="pills" data-key="sort">
       <button class="pill" data-v="added">Last added</button><button class="pill" data-v="az">A to Z</button>
     </div></div>
@@ -178,6 +180,7 @@ dl { margin: 0; }
     </div>
     <div class="tags" id="sheetTags"></div>
     <dl class="facts" id="sheetFacts"></dl>
+    <div class="group" id="byGroup"><div class="label" id="byLabel"></div><div class="pills" id="byPills"></div></div>
     <div class="actions">
       <button class="primary" id="seenBtn"></button>
       <button class="secondary" id="loveBtn" aria-pressed="false">We loved it</button>
@@ -195,6 +198,7 @@ dl { margin: 0; }
       <div class="group"><div class="label">Type</div><div class="pills" id="editTypes">
         <button class="pill" data-v="movie">Movie</button><button class="pill" data-v="series">Series</button><button class="pill" data-v="podcast">Podcast</button><button class="pill" data-v="book">Book</button>
       </div></div>
+      <div class="group"><div class="label">For</div><div class="pills" id="editWho"></div></div>
       <button class="primary" id="saveEdit" style="flex:none">Save changes</button>
     </div>
   </div>
@@ -212,6 +216,7 @@ dl { margin: 0; }
     <div class="group"><div class="label">Type, guessed for you</div><div class="pills" id="addTypes">
       <button class="pill" type="button" data-v="movie">Movie</button><button class="pill" type="button" data-v="series">Series</button><button class="pill" type="button" data-v="podcast">Podcast</button><button class="pill" type="button" data-v="book">Book</button>
     </div></div>
+    <div class="group"><div class="label">For</div><div class="pills" id="addWho"></div></div>
     <div class="field"><label for="addNote">Note, optional</label><input id="addNote" type="text" placeholder="Platform, who tipped it, anything"></div>
     <div class="field"><label for="addTags">Labels, optional, separated by ;</label><input id="addTags" type="text" placeholder="cosy; best books 2026"></div>
     <button class="primary" type="submit" style="flex:none">Add</button>
@@ -233,6 +238,7 @@ dl { margin: 0; }
     <div class="group"><div class="label">Type for these</div><div class="pills" id="inboxTypes">
       <button class="pill" data-v="movie">Movie</button><button class="pill" data-v="series">Series</button><button class="pill" data-v="podcast">Podcast</button><button class="pill" data-v="book">Book</button>
     </div></div>
+    <div class="group"><div class="label">For</div><div class="pills" id="inboxWho"></div></div>
     <div class="field"><label for="inboxTags">Labels for these, optional, separated by ;</label><input id="inboxTags" type="text" placeholder="cosy; best books 2026"></div>
     <div class="actions">
       <button class="primary" id="inboxAdd">Add</button>
@@ -263,7 +269,7 @@ dl { margin: 0; }
   </form>
 </div>
 
-<script src="core.js?v=6"></script>
+<script src="core.js?v=7"></script>
 <script>
 (function () {
   'use strict';
@@ -283,7 +289,7 @@ dl { margin: 0; }
     del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
   };
 
-  var state = { head: '', items: [], view: { show: 'unseen', type: 'all', sort: 'added', group: true }, open: null, addType: null };
+  var state = { head: '', items: [], view: { show: 'unseen', type: 'all', sort: 'added', group: true, who: 'all' }, open: null, addType: null };
   try { var v = JSON.parse(store.get('watchlist-view') || 'null'); if (v) Object.assign(state.view, v); } catch (e) {}
 
   /* ---------- storage: this phone (preview) or a GitHub file ---------- */
@@ -372,6 +378,7 @@ dl { margin: 0; }
     var list = state.items.map(function (it, i) { return { it: it, i: i }; }).filter(function (x) {
       var it = x.it;
       if (v.type !== 'all' && it.type !== v.type) return false;
+      if (v.who === 'both' ? !!it.who : (v.who !== 'all' && it.who !== v.who)) return false;
       if (v.show === 'unseen') return !it.seen;
       if (v.show === 'seen') return it.seen;
       if (v.show === 'loved') return it.loved;
@@ -408,7 +415,8 @@ dl { margin: 0; }
     var v = state.view, list = visible(), root = $('list');
     root.textContent = '';
     var typeText = v.type === 'all' ? '' : ' · ' + TYPE_LABEL[v.type];
-    $('summary').textContent = SHOW_LABEL[v.show] + typeText + ' · ' + list.length + (v.sort === 'az' ? ' · A to Z' : ' · newest first');
+    var whoText = v.who === 'all' ? '' : ' · ' + (v.who === 'both' ? 'Shared' : personName(v.who) + ' only');
+    $('summary').textContent = SHOW_LABEL[v.show] + typeText + whoText + ' · ' + list.length + (v.sort === 'az' ? ' · A to Z' : ' · newest first');
     if (!list.length) {
       var p = document.createElement('p'); p.className = 'empty';
       p.textContent = state.items.length ? 'Nothing here with these filters. Open the filter button to change them.' : 'The list is empty. Tap the yellow plus to add a first title.';
@@ -441,10 +449,37 @@ dl { margin: 0; }
 
   /* ---------- actions ---------- */
   function toggleSeen(it) {
-    var key = C.key(it.title), was = it.seen;
+    var key = C.key(it.title), was = it.seen, wasBy = (it.by || []).slice();
     commit({ kind: 'patch', key: key, patch: { seen: !was } });
-    toast(was ? 'Back on the to-watch list' : 'Marked as seen', function () { commit({ kind: 'patch', key: key, patch: { seen: was } }); });
+    toast(was ? 'Back on the to-watch list' : 'Marked as seen', function () { commit({ kind: 'patch', key: key, patch: { seen: was, by: wasBy } }); });
   }
+
+  /* ---------- for whom, and who is done ---------- */
+  var PEOPLE = C.people, pick = { edit: '', add: '', inbox: '' };
+  function personName(id) { var p = PEOPLE.filter(function (x) { return x.id === id; })[0]; return p ? p.name : id; }
+  function pillBtn(v, text) { var b = document.createElement('button'); b.type = 'button'; b.className = 'pill'; b.dataset.v = v; b.textContent = text; return b; }
+  function paintPick(slot) { $(slot + 'Who').querySelectorAll('.pill').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === pick[slot])); }); }
+  ['edit', 'add', 'inbox'].forEach(function (slot) {
+    var box = $(slot + 'Who');
+    box.appendChild(pillBtn('', 'Both'));
+    PEOPLE.forEach(function (p) { box.appendChild(pillBtn(p.id, p.name + ' only')); });
+    box.addEventListener('click', function (e) { var b = e.target.closest('.pill'); if (!b) return; pick[slot] = b.dataset.v; paintPick(slot); });
+    paintPick(slot);
+  });
+  (function () {
+    var box = $('whoPills');
+    box.appendChild(pillBtn('all', 'All')); box.appendChild(pillBtn('both', 'Shared'));
+    PEOPLE.forEach(function (p) { box.appendChild(pillBtn(p.id, p.name + ' only')); });
+    var by = $('byPills');
+    PEOPLE.forEach(function (p) { by.appendChild(pillBtn(p.id, p.name)); });
+    by.addEventListener('click', function (e) {
+      var b = e.target.closest('.pill'), it = state.open; if (!b || !it) return;
+      var key = C.key(it.title), now = it.seen ? PEOPLE.map(function (p) { return p.id; }) : (it.by || []).slice(), at = now.indexOf(b.dataset.v);
+      if (at === -1) now.push(b.dataset.v); else now.splice(at, 1);
+      var all = PEOPLE.every(function (p) { return now.indexOf(p.id) !== -1; });
+      commit({ kind: 'patch', key: key, patch: all ? { seen: true, by: [] } : { seen: false, loved: false, by: now } }); reopen(key);
+    });
+  })();
 
   /* ---------- info sheet ---------- */
   var removeArmed = false, editType = 'movie';
@@ -458,7 +493,9 @@ dl { margin: 0; }
   function fillSheet() {
     var it = state.open; if (!it) return;
     $('sheetTitle').textContent = it.title;
-    $('sheetMeta').textContent = TYPE_ONE[it.type] + (it.seen ? ' · ' + DONE[it.type] : ' · not ' + DONE[it.type] + ' yet') + (it.loved ? ' · we loved it' : '');
+    $('sheetMeta').textContent = TYPE_ONE[it.type] + (it.seen ? ' · ' + DONE[it.type] : ' · not ' + DONE[it.type] + ' yet') + (it.loved ? ' · we loved it' : '') + (it.who ? ' · for ' + personName(it.who) + ' only' : '') + (!it.seen && (it.by || []).length ? ' · ' + DONE[it.type] + ' by ' + it.by.map(personName).join(' and ') : '');
+    $('byGroup').hidden = !!it.who; $('byLabel').textContent = DONE[it.type].charAt(0).toUpperCase() + DONE[it.type].slice(1) + ' by';
+    $('byPills').querySelectorAll('.pill').forEach(function (b) { b.setAttribute('aria-pressed', String(it.seen || (it.by || []).indexOf(b.dataset.v) !== -1)); });
     var tags = $('sheetTags'); tags.textContent = '';
     it.tags.forEach(function (t) { var s = document.createElement('span'); s.className = 'tag'; s.textContent = t; tags.appendChild(s); });
     var dl = $('sheetFacts'); dl.textContent = '';
@@ -498,14 +535,14 @@ dl { margin: 0; }
   });
   $('removeBtn').addEventListener('click', function () {
     if (!removeArmed) { removeArmed = true; fillSheet(); return; }
-    var it = state.open, copy = Object.assign({}, it, { tags: it.tags.slice(), links: (it.links || []).slice() }), at = state.items.indexOf(it);
+    var it = state.open, copy = Object.assign({}, it, { tags: it.tags.slice(), links: (it.links || []).slice(), by: (it.by || []).slice() }), at = state.items.indexOf(it);
     closeSheet(); commit({ kind: 'remove', key: C.key(it.title) });
     toast('Removed ' + copy.title, function () { commit({ kind: 'add', item: copy, at: at }); });
   });
   $('editBtn').addEventListener('click', function () {
     var box = $('editBox'), it = state.open, show = box.hidden;
     box.hidden = !show; $('editBtn').setAttribute('aria-expanded', String(show));
-    if (show) { $('editTitle').value = it.title; $('editNote').value = it.note; $('editTags').value = it.tags.join('; '); $('editLinks').value = (it.links || []).join(' '); $('editImdb').value = it.imdb ? 'https://www.imdb.com/title/' + it.imdb + '/' : ''; editType = it.type; paintEditTypes(); $('editTitle').focus(); }
+    if (show) { $('editTitle').value = it.title; $('editNote').value = it.note; $('editTags').value = it.tags.join('; '); $('editLinks').value = (it.links || []).join(' '); $('editImdb').value = it.imdb ? 'https://www.imdb.com/title/' + it.imdb + '/' : ''; editType = it.type; paintEditTypes(); pick.edit = it.who || ''; paintPick('edit'); $('editTitle').focus(); }
   });
   function paintEditTypes() { $('editTypes').querySelectorAll('.pill').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === editType)); }); }
   $('editTypes').addEventListener('click', function (e) { var b = e.target.closest('.pill'); if (!b) return; editType = b.dataset.v; paintEditTypes(); });
@@ -515,7 +552,7 @@ dl { margin: 0; }
     var newKey = C.key(title);
     if (newKey !== key && state.items.some(function (x) { return C.key(x.title) === newKey; })) { toast('Another entry already has that title'); return; }
     var tags = C.labels($('editTags').value);
-    commit({ kind: 'patch', key: key, patch: { title: title, note: C.tidyNote($('editNote').value), tags: tags, type: editType, imdb: C.imdbId($('editImdb').value), links: $('editLinks').value.split(/\s+/).filter(function (u) { return /^https?:\/\/\S+$/i.test(u); }) } });
+    commit({ kind: 'patch', key: key, patch: { title: title, note: C.tidyNote($('editNote').value), tags: tags, type: editType, who: pick.edit, imdb: C.imdbId($('editImdb').value), links: $('editLinks').value.split(/\s+/).filter(function (u) { return /^https?:\/\/\S+$/i.test(u); }) } });
     $('editBox').hidden = true; $('editBtn').setAttribute('aria-expanded', 'false'); reopen(newKey); toast('Saved');
   });
 
@@ -527,7 +564,7 @@ dl { margin: 0; }
   $('panel').addEventListener('click', function (e) {
     var b = e.target.closest('.pill'); if (!b) return;
     var g = b.closest('.pills[data-key]'); if (!g) return;
-    var k = g.dataset.key, off = { show: 'all', type: 'all', sort: 'added' };
+    var k = g.dataset.key, off = { show: 'all', type: 'all', sort: 'added', who: 'all' };
     state.view[k] = state.view[k] === b.dataset.v ? off[k] : b.dataset.v; saveView(); render();
   });
   $('groupToggle').addEventListener('change', function (e) { state.view.group = e.target.checked; saveView(); render(); });
@@ -547,7 +584,7 @@ dl { margin: 0; }
     $('addTypes').querySelectorAll('.pill').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.v === t)); });
   }
   function openAdd() {
-    $('addInput').value = ''; $('addNote').value = ''; $('addTags').value = ''; state.addType = null; paintAddTypes();
+    $('addInput').value = ''; $('addNote').value = ''; $('addTags').value = ''; state.addType = null; paintAddTypes(); pick.add = ''; paintPick('add');
     $('addBackdrop').hidden = false; $('addInput').focus();
   }
   function closeAdd() { $('addBackdrop').hidden = true; }
@@ -567,6 +604,7 @@ dl { margin: 0; }
     var item = C.fromInput(raw, state.addType || C.guessType(raw + ' ' + note), C.today());
     if (!item) { toast('Type a title first'); $('addInput').focus(); return; }
     if (C.tidy(note)) item.note = C.tidyNote([item.note, note].filter(Boolean).join(', '));
+    if (pick.add) item.who = pick.add;
     C.labels($('addTags').value).forEach(function (g) { if (item.tags.indexOf(g) === -1) item.tags.push(g); });
     var key = C.key(item.title);
     var existing = state.items.find(function (x) { return C.key(x.title) === key; });
@@ -630,7 +668,7 @@ dl { margin: 0; }
     paintInboxCount();
   }
   function paintInboxCount() { var n = inbox.cands.filter(function (c) { return c.on && c.title.trim(); }).length; $('inboxAdd').textContent = n === 1 ? 'Add 1 title' : 'Add ' + n + ' titles'; }
-  function openInbox() { inbox.armed = false; $('inboxTags').value = ''; paintInbox(); $('inboxBackdrop').hidden = false; }
+  function openInbox() { inbox.armed = false; pick.inbox = ''; paintPick('inbox'); $('inboxTags').value = ''; paintInbox(); $('inboxBackdrop').hidden = false; }
   function closeInbox() { $('inboxBackdrop').hidden = true; }
   function clearInbox() {
     var files = inbox.files.slice();
@@ -654,6 +692,7 @@ dl { margin: 0; }
       if (c.note) item.note = C.tidyNote([item.note, c.note].filter(Boolean).join(', '));
       if (c.url) { if (/imdb\.com/i.test(c.url) && C.imdbId(c.url)) item.imdb = C.imdbId(c.url); else if (item.links.indexOf(c.url) === -1) item.links.push(c.url); }
       tags.forEach(function (g) { if (item.tags.indexOf(g) === -1) item.tags.push(g); });
+      if (pick.inbox) item.who = pick.inbox;
       commit({ kind: 'add', item: item }); added++;
     });
     clearInbox();
