@@ -377,7 +377,7 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Meer dan Babi pangang (docu) #movie
 - [ ] Wuthering heights (film) #movie
 - [x] Gioia mia (film) #movie
-- [ ] Rust en vreugd (serie NPO) #series
+- [x] 🎈 Rust en vreugd (serie NPO) #series
 - [x] 🎈 Dtf st Louis (Serie, hbo) #series
 - [x] 🎈 Rooster (komedie HBO, maker van Ted Lasso) #series
 - [ ] Maigret (detective Prime) #series
