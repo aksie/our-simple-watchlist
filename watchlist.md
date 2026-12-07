@@ -519,3 +519,27 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Dwangarbeiders van de weg (Albert Londres) #book #wielerboeken #classics @stefan +2026-12-06
 - [ ] Le Surmâle (Alfred Jarry, 1902) #book #wielerboeken #classics @stefan +2026-12-06
 - [ ] Julian Barnes, Departure (s) #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] M. John Harrison, The End of Everything #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Luke Kennard, Black Bag #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Ali Smith, Glyph #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Elizabeth Strout, The Things We Never Say #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Marlon James, The Disappearers #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Douglas Stuart, John of John #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Daniyal Mueenuddin, This Is Where the Serpent Lives #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Gwendoline Riley, The Palm House #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Francis Spufford, Nonesuch #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Louisa Young, The Golden Hours #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Francesca de Tores, Cast Away: or, the Surprising Adventures of Alexander Selkirk #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Rebecca Perry, May We Feed the King #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Helen Bain, The Daffodil Days #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Angela Tomaski, The Infamous Gilberts #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Sufiyaan Salam, Wimmy Road Boyz #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Harriet Clark, The Hill #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Addie E. Citchen, Dominion #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Madeline Cash, Lost Lambs #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Joan Barfoot, Gaining Ground #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Colson Whitehead, Cool Machine #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Sebastian Barry, The Newer World #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Yiyun Li, Music Against the Night #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] Adrian Duncan, A Thought Without Collision #movie #guardian_best_books_of_2026 +2026-12-07
+- [ ] AK Blakemore, Doom Painting #movie #guardian_best_books_of_2026 +2026-12-07
