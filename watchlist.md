@@ -441,7 +441,7 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [x] 🎈 Small prophets (apple tv) #series
 - [ ] Wildwood (stopmotion, bios, 2026, Travis Knight) #movie #animation #fantasy
 - [ ] Lupin 4 (netflix) #series
-- [ ] Gone (misdaad op kostschool, NPO) #series
+- [x] Gone (misdaad op kostschool, NPO) #series
 - [x] 🎈 The cycle of love (bios) #movie
 - [ ] All of a sudden (bios, 2026, Ryûsuke Hamaguchi, 3h16) #movie #drama imdb:tt36834996
 - [ ] Just an Illusion (makers van intouchable, 2026, Olivier Nakache & Éric Toledano) #movie #comedy #drama imdb:tt36842933
