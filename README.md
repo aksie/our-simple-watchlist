@@ -17,6 +17,8 @@ A shared list of films, series, podcasts and books to watch, hear or read, with 
 
 `@stefan` or `@esther` marks a title as meant for one person only. `done:stefan` or `done:esther` says that one of the two has already seen, heard or read it; a ticked box means both have. The two names are set at the top of `core.js`.
 
+`~watching` marks a series you are in the middle of; those are listed first.
+
 ## To do
 
 Nightly job (not built yet). One scheduled run that looks things up and writes

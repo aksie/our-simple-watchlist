@@ -64,6 +64,9 @@ ul { list-style: none; margin: 0; padding: 0; }
 .tick[aria-checked="true"] span { background: var(--accent); border-color: var(--accent); }
 .tick svg { display: none; }
 .tick[aria-checked="true"] svg { display: block; }
+.tick[aria-checked="mixed"] span { border-color: var(--ink); border-width: 2px; color: var(--ink); background: var(--accent); }
+.tick[aria-checked="mixed"] svg { display: block; }
+.actions[hidden] { display: none; }
 .title { flex: 1; min-width: 0; min-height: 44px; padding: 5px 0; border: 0; background: transparent; text-align: left; overflow-wrap: anywhere; }
 .title .note { font-size: 13px; color: var(--muted); margin-left: 6px; }
 .title .love { color: var(--accent-ink); vertical-align: -3px; margin-left: 6px; }
@@ -181,6 +184,7 @@ dl { margin: 0; }
     <div class="tags" id="sheetTags"></div>
     <dl class="facts" id="sheetFacts"></dl>
     <div class="group" id="byGroup"><div class="label" id="byLabel"></div><div class="pills" id="byPills"></div></div>
+    <div class="actions" id="watchRow"><button class="secondary" id="watchBtn" aria-pressed="false">We're watching it</button></div>
     <div class="actions">
       <button class="primary" id="seenBtn"></button>
       <button class="secondary" id="loveBtn" aria-pressed="false">We loved it</button>
@@ -269,7 +273,7 @@ dl { margin: 0; }
   </form>
 </div>
 
-<script src="core.js?v=7"></script>
+<script src="core.js?v=8"></script>
 <script>
 (function () {
   'use strict';
@@ -280,6 +284,7 @@ dl { margin: 0; }
   var DONE = { movie: 'seen', series: 'seen', podcast: 'heard', book: 'read' };
   var SHOW_LABEL = { unseen: 'Not seen', seen: 'Seen', loved: 'We loved', all: 'Everything' };
   var CHECK = '<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+  var BINOC = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="15.5" r="4"/><circle cx="17.5" cy="15.5" r="4"/><path d="M10.5 15h3"/><path d="M3.2 13.2L6 5.5h2.5l1.6 8"/><path d="M20.8 13.2L18 5.5h-2.5l-1.6 8"/></svg>';
   var INFO = '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 11v7"/><path d="M12 6v0.2"/></svg>';
   var BALLOON = '<svg class="love" role="img" aria-label="We loved it" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="9" rx="6" ry="7"/><path d="M12 16v1.5c-2 2 2 2.5 0 4.5"/></svg>';
 
@@ -394,9 +399,9 @@ dl { margin: 0; }
     var li = document.createElement('li');
     li.className = 'row' + (it.seen ? ' seen' : '');
     var tick = document.createElement('button');
-    tick.className = 'tick'; tick.setAttribute('role', 'checkbox'); tick.setAttribute('aria-checked', it.seen ? 'true' : 'false');
+    tick.className = 'tick'; tick.setAttribute('role', 'checkbox'); tick.setAttribute('aria-checked', it.seen ? 'true' : it.watching ? 'mixed' : 'false');
     tick.setAttribute('aria-label', (DONE[it.type].charAt(0).toUpperCase() + DONE[it.type].slice(1)) + ' ' + it.title);
-    tick.innerHTML = '<span>' + CHECK + '</span>';
+    tick.innerHTML = '<span>' + (it.watching ? BINOC : CHECK) + '</span>';
     tick.addEventListener('click', function () { toggleSeen(it); });
     var main = document.createElement('button');
     main.className = 'title';
@@ -423,14 +428,21 @@ dl { margin: 0; }
       p.textContent = state.items.length ? 'Nothing here with these filters. Open the filter button to change them.' : 'The list is empty. Tap the yellow plus to add a first title.';
       root.appendChild(p);
     } else if (v.group) {
+      var now = list.filter(function (it) { return it.watching; });
+      if (now.length) {
+        var hn = document.createElement('h2'); hn.className = 'type'; hn.textContent = 'Watching now · ' + now.length; root.appendChild(hn);
+        var un = document.createElement('ul'); now.forEach(function (it) { un.appendChild(rowEl(it)); }); root.appendChild(un);
+      }
       ['movie', 'series', 'podcast', 'book'].forEach(function (t) {
-        var part = list.filter(function (it) { return it.type === t; });
+        var part = list.filter(function (it) { return it.type === t && !it.watching; });
         if (!part.length) return;
         var h = document.createElement('h2'); h.className = 'type'; h.textContent = TYPE_LABEL[t] + ' · ' + part.length; root.appendChild(h);
         var ul = document.createElement('ul'); part.forEach(function (it) { ul.appendChild(rowEl(it)); }); root.appendChild(ul);
       });
     } else {
-      var ul = document.createElement('ul'); list.forEach(function (it) { ul.appendChild(rowEl(it)); }); root.appendChild(ul);
+      var ul = document.createElement('ul');
+      list.filter(function (it) { return it.watching; }).concat(list.filter(function (it) { return !it.watching; })).forEach(function (it) { ul.appendChild(rowEl(it)); });
+      root.appendChild(ul);
     }
     document.querySelectorAll('#panel .pills[data-key]').forEach(function (g) {
       g.querySelectorAll('.pill').forEach(function (b) { b.setAttribute('aria-pressed', String(v[g.dataset.key] === b.dataset.v)); });
@@ -450,9 +462,13 @@ dl { margin: 0; }
 
   /* ---------- actions ---------- */
   function toggleSeen(it) {
-    var key = C.key(it.title), was = it.seen, wasBy = (it.by || []).slice();
-    commit({ kind: 'patch', key: key, patch: { seen: !was } });
-    toast(was ? 'Back on the to-watch list' : 'Marked as seen', function () { commit({ kind: 'patch', key: key, patch: { seen: was, by: wasBy } }); });
+    var key = C.key(it.title), was = { seen: it.seen, watching: !!it.watching, by: (it.by || []).slice() }, next, text;
+    /* a series steps: not seen, watching, seen. Everything else: not seen, seen. */
+    if (it.seen) { next = { seen: false, watching: false }; text = 'Back on the to-watch list'; }
+    else if (it.type === 'series' && !it.watching) { next = { watching: true }; text = 'Watching now'; }
+    else { next = { seen: true, watching: false }; text = 'Marked as ' + DONE[it.type]; }
+    commit({ kind: 'patch', key: key, patch: next });
+    toast(text, function () { commit({ kind: 'patch', key: key, patch: was }); });
   }
 
   /* ---------- for whom, and who is done ---------- */
@@ -495,7 +511,7 @@ dl { margin: 0; }
   function fillSheet() {
     var it = state.open; if (!it) return;
     $('sheetTitle').textContent = it.title;
-    $('sheetMeta').textContent = TYPE_ONE[it.type] + (it.seen ? ' · ' + DONE[it.type] : ' · not ' + DONE[it.type] + ' yet') + (it.loved ? ' · we loved it' : '') + (it.who ? ' · for ' + personName(it.who) + ' only' : '') + (!it.seen && (it.by || []).length ? ' · ' + DONE[it.type] + ' by ' + it.by.map(personName).join(' and ') : '');
+    $('sheetMeta').textContent = TYPE_ONE[it.type] + (it.seen ? ' · ' + DONE[it.type] : it.watching ? ' · watching now' : ' · not ' + DONE[it.type] + ' yet') + (it.loved ? ' · we loved it' : '') + (it.who ? ' · for ' + personName(it.who) + ' only' : '') + (!it.seen && (it.by || []).length ? ' · ' + DONE[it.type] + ' by ' + it.by.map(personName).join(' and ') : '');
     $('byGroup').hidden = !!it.who; $('byLabel').textContent = DONE[it.type].charAt(0).toUpperCase() + DONE[it.type].slice(1) + ' by';
     $('byPills').querySelectorAll('.pill').forEach(function (b) { b.setAttribute('aria-pressed', String(it.seen || (it.by || []).indexOf(b.dataset.v) !== -1)); });
     var tags = $('sheetTags'); tags.textContent = '';
@@ -518,6 +534,7 @@ dl { margin: 0; }
     links.forEach(function (u) { var host = ''; try { host = new URL(u).hostname.replace(/^www\./, ''); } catch (e) { host = 'Open link'; } fact(dl, 'Link', host, '', u); });
     $('seenBtn').textContent = it.seen ? 'Mark as not ' + DONE[it.type] : 'Mark as ' + DONE[it.type];
     $('loveBtn').setAttribute('aria-pressed', String(!!it.loved));
+    $('watchRow').hidden = it.type !== 'series' || it.seen; $('watchBtn').setAttribute('aria-pressed', String(!!it.watching));
     $('removeBtn').textContent = removeArmed ? 'Tap again to remove' : 'Remove';
   }
   function openSheet(it) {
@@ -531,6 +548,7 @@ dl { margin: 0; }
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && state.open) closeSheet(); });
   function reopen(key) { state.open = state.items.find(function (x) { return C.key(x.title) === key; }) || null; if (state.open) fillSheet(); else closeSheet(); }
   $('seenBtn').addEventListener('click', function () { var it = state.open, key = C.key(it.title); commit({ kind: 'patch', key: key, patch: { seen: !it.seen } }); reopen(key); });
+  $('watchBtn').addEventListener('click', function () { var it = state.open, key = C.key(it.title); commit({ kind: 'patch', key: key, patch: { watching: !it.watching } }); reopen(key); });
   $('loveBtn').addEventListener('click', function () {
     var it = state.open, key = C.key(it.title), on = !it.loved;
     commit({ kind: 'patch', key: key, patch: on ? { loved: true, seen: true } : { loved: false } }); reopen(key);

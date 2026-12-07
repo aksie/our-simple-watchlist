@@ -13,6 +13,7 @@
     it.who = IDS.indexOf(it.who) !== -1 ? it.who : '';
     it.by = (it.by || []).filter(function (id, n, a) { return IDS.indexOf(id) !== -1 && a.indexOf(id) === n; });
     if (it.seen || it.who) it.by = [];
+    it.watching = !!it.watching && !it.seen && it.type === 'series'; /* "watching" sits between not seen and seen, for series */
     return it;
   }
 
@@ -40,6 +41,7 @@
       var rest = ' ' + m[2];
       var it = { seen: m[1] !== ' ', loved: false, title: '', note: '', type: 'movie', tags: [], added: '', links: [], imdb: '', who: '', by: [] };
       rest = rest.replace(WHO_RE, function (_, w) { it.who = w.toLowerCase(); return ''; });
+      rest = rest.replace(/\s~watching(?=\s|$)/i, function () { it.watching = true; return ''; });
       rest = rest.replace(BY_RE, function (_, w) { it.by.push(w.toLowerCase()); return ''; });
       rest = rest.replace(/\simdb:(tt\d{5,10})(?=\s|$)/i, function (_, id) { it.imdb = id.toLowerCase(); return ''; });
       if (rest.indexOf(BALLOON) !== -1) { it.loved = true; rest = rest.replace(BALLOON, ' '); }
@@ -68,6 +70,7 @@
     labels(it.tags || []).forEach(function (t) { s += ' #' + t.replace(/ /g, '_'); });
     if (it.who && IDS.indexOf(it.who) !== -1) s += ' @' + it.who;
     else if (!it.seen) (it.by || []).forEach(function (id) { if (IDS.indexOf(id) !== -1) s += ' done:' + id; });
+    if (it.watching && !it.seen && it.type === 'series') s += ' ~watching';
     if (it.added) s += ' +' + it.added;
     if (it.imdb) s += ' imdb:' + it.imdb;
     (it.links || []).forEach(function (u) { s += ' ' + u; });
