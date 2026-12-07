@@ -543,4 +543,4 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Yiyun Li, Music Against the Night #movie #guardian_best_books_of_2026 +2026-12-07
 - [ ] Adrian Duncan, A Thought Without Collision #movie #guardian_best_books_of_2026 +2026-12-07
 - [ ] AK Blakemore, Doom Painting #movie #guardian_best_books_of_2026 +2026-12-07
-- [x] 🎈 Friday night lights - season 3 #series +2026-12-07
+- [ ] 🎈 Friday night lights - season 3 #series +2026-12-07
