@@ -518,3 +518,4 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Te midden der kampioenen (Joris van den Bergh) #book #wielerboeken #classics @stefan +2026-12-06
 - [ ] Dwangarbeiders van de weg (Albert Londres) #book #wielerboeken #classics @stefan +2026-12-06
 - [ ] Le Surmâle (Alfred Jarry, 1902) #book #wielerboeken #classics @stefan +2026-12-06
+- [ ] Julian Barnes, Departure (s) #movie #guardian_best_books_of_2026 +2026-12-07
