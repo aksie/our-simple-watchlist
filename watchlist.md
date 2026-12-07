@@ -457,7 +457,7 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [x] 🎈 Even the Good Girls Will Cry (Melissa Auf der Maur) #book #guardian_best_books_2026 #music +2026-12-02
 - [ ] Women Without Men (Shahrnush Parsipur, translated by Faridoun Farrokh) #book #guardian_best_books_2026 #translated_fiction +2026-12-02
 - [ ] Air (Christian Kracht, translated by Daniel Bowles) #book #guardian_best_books_2026 #translated_fiction +2026-12-02
-- [ ] Gilded age seizoen 4 hbo #series +2026-12-02
+- [ ] Gilded age seizoen 4 hbo #series ~watching +2026-12-02
 - [ ] Midnight diner. Netflix #series +2026-12-02
 - [ ] Pro Deo NPO #series +2026-12-02
 - [ ] Pride and prejudice serie netflix #series +2026-12-02
