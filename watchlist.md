@@ -378,7 +378,7 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Wuthering heights (film) #movie
 - [x] Gioia mia (film) #movie
 - [ ] Rust en vreugd (serie NPO) #series ~watching
-- [x] Dtf st Louis (Serie, hbo) #series
+- [x] 🎈 Dtf st Louis (Serie, hbo) #series
 - [x] Rooster (komedie HBO, maker van Ted Lasso) #series
 - [ ] Maigret (detective Prime) #series
 - [ ] Young sherlock (prime) #series
