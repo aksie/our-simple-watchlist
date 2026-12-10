@@ -544,3 +544,4 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Adrian Duncan, A Thought Without Collision #movie #guardian_best_books_of_2026 +2026-12-07
 - [ ] AK Blakemore, Doom Painting #movie #guardian_best_books_of_2026 +2026-12-07
 - [ ] 🎈 Friday night lights - season 3 #series ~watching +2026-12-07
+- [ ] This is the opening of *That’s the Way of the World* (1975, , starring Harvey Keitel as a record producer. Earth, Wind & Fire did the soundtrack and played the band he’s working with in the film. My favorite part is how it opens: close-ups of their hands on the instruments as they warm up in the studio. You get to see the band at work before you even get into the story.) #movie @stefan +2026-12-10
