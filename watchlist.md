@@ -309,7 +309,7 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Il gattopardo/the leopard (netflix, kostuumdrama Italiaanse adel) #series
 - [x] Everybody loves Touda (film Marokkaanse zangeres) #movie
 - [ ] Chateau promenade (satire NPO) #series
-- [ ] We are ladyparts (moslima’s in rockband NPO) #series
+- [x] 🎈 We are ladyparts (moslima’s in rockband NPO) #series
 - [x] 🎈 Vingt dieux (coming of age over kaasmakers) #movie
 - [ ] The studio (Apple tv+ Hollywoodsatire) #series
 - [ ] Dying for sex (disney+) #series
