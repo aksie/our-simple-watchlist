@@ -412,7 +412,7 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [x] Ted Lasso (seizoen 4) #series
 - [x] 🎈 The other bennet sister (HBO) #series
 - [ ] Bovensloters (brabantse misdaad komedie NPO) #series
-- [ ] Sterling Point (young adult Prime) #series
+- [ ] Sterling Point (young adult Prime) #series ~watching
 - [x] On a string (komedie violiste, bios) #movie
 - [ ] Tekkonkinkreet (animatie, 2006, Michael Arias, IMDb 7.5) #movie #animation imdb:tt0831888 https://www.instagram.com/reel/DZYcAvpMMw0/?igsi=MWJnN3I4OG4zMDJqcA==
 - [x] 🎈 Rivals of amziah king (film) #movie
