@@ -264,7 +264,7 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Showing up #movie
 - [ ] Presumed innocence (jake gyllenhaal heel spannend) #series
 - [x] The Bear (plex, sterrenchef redt familierestaurant, seizoen 3) #series
-- [ ] The lady in the lake (serie Nathalie Portman, apple+) #series
+- [x] The lady in the lake (serie Nathalie Portman, apple+) #series
 - [ ] What we do in the shadows (serie vampiercomedy disney+) #series
 - [x] A good girls guide to murder (netflix) #series
 - [x] Head South (punkband coming of age film, muziek/coming of age Picl) #movie
@@ -545,3 +545,4 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] AK Blakemore, Doom Painting #movie #guardian_best_books_of_2026 +2026-12-07
 - [ ] 🎈 Friday night lights - season 3 #series ~watching +2026-12-07
 - [ ] That’s the Way of the World (1975, , starring Harvey Keitel as a record producer. Earth, Wind & Fire did the soundtrack and played the band he’s working with in the film. My favorite part is how it opens: close-ups of their hands on the instruments as they warm up in the studio. You get to see the band at work before you even get into the story.) #movie @stefan +2026-12-10
+- [ ] We call her Emma, nieuw leven (Tip van Jeroen d b) #podcast +2027-01-01
