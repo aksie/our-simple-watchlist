@@ -440,7 +440,7 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [x] 🎈 Wild horse nine (bios, 2026, Martin McDonagh) #movie #comedy #thriller imdb:tt15799564
 - [x] 🎈 Small prophets (apple tv) #series
 - [ ] Wildwood (stopmotion, bios, 2026, Travis Knight) #movie #animation #fantasy
-- [ ] Lupin 4 (netflix) #series
+- [ ] Lupin 4 (netflix) #series ~watching
 - [x] 🎈 Gone (misdaad op kostschool, NPO) #series
 - [x] 🎈 The cycle of love (bios) #movie
 - [ ] All of a sudden (bios, 2026, Ryûsuke Hamaguchi, 3h16) #movie #drama imdb:tt36834996
