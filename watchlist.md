@@ -461,7 +461,7 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Midnight diner. Netflix #series +2026-12-02
 - [ ] Pro Deo NPO #series +2026-12-02
 - [ ] Pride and prejudice serie netflix #series +2026-12-02
-- [ ] Stick comedy serie Appletv #series +2026-12-02
+- [ ] Stick comedy serie Appletv #series ~watching +2026-12-02
 - [ ] The Debut (bios Julianne Moore) #movie +2026-12-02
 - [ ] Violette (bios) #movie +2026-12-02
 - [ ] The Helsinki Trilogy: Lowest Common Denominator, Backlight, The Red Book of Farewells (Pirkko Saisio, translated by Mia Spangenberg) #book #guardian_best_books_2026 #translated_fiction +2026-12-02
