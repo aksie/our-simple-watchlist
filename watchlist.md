@@ -422,7 +422,7 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Slow horses (apple tv) #series
 - [x] No good men (afghaanse romcom bios) #movie
 - [ ] Youth (HBO) #series
-- [ ] East of Eden (serie netflix) #series
+- [ ] East of Eden (serie netflix) #series ~watching
 - [x] Maria #movie #muziekfilm
 - [x] Bob dylanfilm #movie #muziekfilm
 - [x] Emily in Paris (netflix) #series https://www.netflix.com/nl/title/81037371
