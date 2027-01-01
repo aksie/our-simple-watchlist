@@ -419,7 +419,7 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Sunny dancer (film, 2026, George Jaques, IMDb 7.2) #movie #comedy #drama
 - [x] My brilliant carreer (netflix) #series
 - [ ] The final set (docu Evert en Navratilova, 2026, Rebecca Gitlitz, Netflix) #movie #documentary #sport
-- [ ] Slow horses (apple tv) #series
+- [ ] Slow horses (apple tv) #series ~watching
 - [x] No good men (afghaanse romcom bios) #movie
 - [ ] Youth (HBO) #series
 - [ ] East of Eden (serie netflix) #series ~watching
