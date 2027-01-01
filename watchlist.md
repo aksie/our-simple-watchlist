@@ -7,7 +7,7 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [ ] Serge Simonart #podcast https://open.spotify.com/show/5LRhfZrnxmkufUeBNCCWKe
 - [ ] Electra #podcast
 - [ ] What went wrong #podcast https://open.spotify.com/show/15lonNfWzHLbMepKo0EDjs
-- [ ] De kunst van het verdwijnen 2 #podcast done:esther https://open.spotify.com/show/3SwkB1G1KrQdUv4UUWaLuH
+- [x] 🎈 De kunst van het verdwijnen 2 #podcast https://open.spotify.com/show/3SwkB1G1KrQdUv4UUWaLuH
 - [ ] A tiny plot #podcast
 - [ ] Podcast walk: Simone en de roofstaat #podcast
 - [ ] De vondeling #podcast https://open.spotify.com/show/02HbmZiEGXMRduAFcZMHlx
