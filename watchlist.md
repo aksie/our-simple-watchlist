@@ -304,7 +304,7 @@ Tussen haakjes staat een notitie. #movie, #series, #podcast of #book is het soor
 - [x] 🎈 Mo (seizoen 2, netflix) #series
 - [x] All we imagine as light (film) #movie
 - [x] Hard truths (film Mike Leigh) #movie
-- [ ] The resident (serie netflix moord witte huis) #series
+- [x] The resident (serie netflix moord witte huis) #series
 - [x] Nickel Boys (film, amazon) #movie
 - [ ] Il gattopardo/the leopard (netflix, kostuumdrama Italiaanse adel) #series
 - [x] Everybody loves Touda (film Marokkaanse zangeres) #movie
